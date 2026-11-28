@@ -5,7 +5,13 @@ project(AJEDREZ_DIEGOCHAVEZ_LABPROGRA3 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(AJEDREZ_DIEGOCHAVEZ_LABPROGRA3 main.cpp)
+add_executable(AJEDREZ_DIEGOCHAVEZ_LABPROGRA3 main.cpp
+    coordenada.h coordenada.cpp
+    pieza.h pieza.cpp
+    piezas.h piezas.cpp
+    tablero.h tablero.cpp
+    consola.h consola.cpp
+    juego.h juego.cpp)
 
 include(GNUInstallDirs)
 install(TARGETS AJEDREZ_DIEGOCHAVEZ_LABPROGRA3
