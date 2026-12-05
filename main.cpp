@@ -1,41 +1,23 @@
-#include <iostream>
-#include "Juego.h"
-#include "Consola.h"
-
-using namespace std;
-
-int mostrarMenu()
-{
-    Consola::limpiarPantalla();
-    cout << "\n   ==========================================\n";
-    cout << "   |        AJEDREZ  |  DIEGO CHAVEZ         |\n";
-    cout << "   ==========================================\n";
-    cout << "   |   1. New Match (Nivel 1)             |\n";
-    cout << "   |   0. Salir                               |\n";
-    cout << "   ==========================================\n";
-    return Consola::leerEntero("\n   Seleccione una opcion: ", 0, 1);
-}
-
-void iniciarPartida(Juego& juego)
-{
-    string blancas = Consola::leerTexto("\n   Jugador con BLANCAS: ", 20);
-    string negras  = Consola::leerTexto("   Jugador con NEGRAS:  ", 20);
-    juego.nuevaPartida(blancas, negras);
-    juego.jugar();
-}
+#include "aplicacion.h"
 
 int main()
 {
-    Juego juego;
+    Aplicacion app;
     int opcion;
 
-    do {
-        opcion = mostrarMenu();
-        if (opcion == 1) {
-            iniciarPartida(juego);
-        }
-    } while (opcion != 0);
+    app.ofrecerContinuar();
 
-    cout << "\n   Gracias por jugar.\n";
+    do {
+        opcion = app.menuPrincipal();
+        switch (opcion) {
+        case 1: app.nuevaPartida();      break;
+        case 2: app.continuarPartida();  break;
+        case 3: app.gestionarPartidas(); break;
+        case 4: app.verRanking();        break;
+        case 5: app.mostrarReglas();     break;
+        case 0: app.despedida();         break;
+        }
+    } while (opcion != Aplicacion::OPCION_SALIR);
+
     return 0;
 }

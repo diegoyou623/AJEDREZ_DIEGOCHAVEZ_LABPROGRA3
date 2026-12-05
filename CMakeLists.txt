@@ -10,8 +10,17 @@ add_executable(AJEDREZ_DIEGOCHAVEZ_LABPROGRA3 main.cpp
     pieza.h pieza.cpp
     piezas.h piezas.cpp
     tablero.h tablero.cpp
+    historial.h historial.cpp
+    jugador.h jugador.cpp
+    ranking.h ranking.cpp
+    gestorpartidas.h gestorpartidas.cpp
     consola.h consola.cpp
-    juego.h juego.cpp)
+    juego.h juego.cpp
+    aplicacion.h aplicacion.cpp)
+
+if(WIN32)
+    target_link_options(AJEDREZ_DIEGOCHAVEZ_LABPROGRA3 PRIVATE -static)
+endif()
 
 include(GNUInstallDirs)
 install(TARGETS AJEDREZ_DIEGOCHAVEZ_LABPROGRA3

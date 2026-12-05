@@ -1,4 +1,4 @@
-#include "Coordenada.h"
+#include "coordenada.h"
 
 bool textoACoordenada(const std::string& texto, Coordenada& resultado)
 {
@@ -25,8 +25,8 @@ bool textoACoordenada(const std::string& texto, Coordenada& resultado)
 std::string coordenadaATexto(const Coordenada& c)
 {
     std::string texto = "  ";
-    texto[0] = static_cast<char>('a' + c.columna);
-    texto[1] = static_cast<char>('0' + (8 - c.fila));
+    texto[0] = (char)('a' + c.columna);
+    texto[1] = (char)('0' + (8 - c.fila));
     return texto;
 }
 
